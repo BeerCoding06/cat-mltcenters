@@ -115,9 +115,6 @@ function page_listing(array $q, $category = null): void
         'topCats'     => $isFrontPage ? top_categories() : [],
         // Thai breeds first on the front page
         'breeds'      => $isFrontPage ? db_all("SELECT * FROM breeds ORDER BY CASE WHEN origin LIKE '%ไทย%' THEN 0 ELSE 1 END, name_th LIMIT 4") : [],
-        'topSellers'  => $isFrontPage
-            ? db_all('SELECT ' . product_columns() . ' FROM products WHERE active = 1 AND top_rank IS NOT NULL ORDER BY top_rank')
-            : [],
         'articles'    => $isFrontPage ? articles_published(3) : ($category !== null && $page === 1 ? articles_published(3, $category) : []),
         'products'    => $products,
         'categories'  => $categories,

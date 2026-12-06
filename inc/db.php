@@ -1,6 +1,6 @@
 <?php
 
-const SCHEMA_VERSION = 15;
+const SCHEMA_VERSION = 16;
 
 /** Changes to tables that already exist; new tables just go in schema.sql. Keyed by the version they bring the DB to. */
 const MIGRATIONS = [
@@ -43,6 +43,10 @@ const MIGRATIONS = [
         'ALTER TABLE articles ADD COLUMN pin_id TEXT',
         'ALTER TABLE articles ADD COLUMN pinned_at TEXT',
         'ALTER TABLE articles ADD COLUMN pin_error TEXT',
+    ],
+    // Only products priced above MIN_PRODUCT_PRICE (100 baht) stay on the site.
+    16 => [
+        'UPDATE products SET active = 0, top_rank = NULL WHERE price <= 100',
     ],
 ];
 

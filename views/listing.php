@@ -99,27 +99,7 @@ $canonical = abs_url($basePath) . ($page > 1 ? '?page=' . $page : '');
 </nav>
 <?php endif; ?>
 
-<?php if ($topSellers): ?>
-<section class="section section-tight">
-  <div class="section-head">
-    <h2>🔥 ขายดีที่สุดวันนี้</h2>
-    <span class="muted-note">เรียงตามยอดขายบน Shopee</span>
-  </div>
-  <div class="grid">
-    <?php foreach ($topSellers as $p): ?>
-      <?php require APP_ROOT . '/views/partials/card.php'; ?>
-    <?php endforeach; ?>
-  </div>
-</section>
-<?php endif; ?>
-
-<?php if ($category === null && $search === '' && $topSellers): ?>
-<div class="section-head section-head-list">
-  <h2>ดีลทั้งหมด</h2>
-</div>
-<?php else: ?>
 <h2 class="sr-only">รายการดีล</h2><?php // keeps headings in order: h1 → h2 → card h3 ?>
-<?php endif; ?>
 
 <form class="filters" method="get" action="<?= e(url($basePath)) ?>">
   <?php if ($search !== ''): ?><input type="hidden" name="q" value="<?= e($search) ?>"><?php endif; ?>

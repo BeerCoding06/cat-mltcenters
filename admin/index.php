@@ -26,8 +26,10 @@ switch ($action) {
         break;
     case 'toggle':
         require_post();
-        db_run('UPDATE products SET active = 1 - active, updated_at = ? WHERE id = ?', [now(), (int) $_POST['id']]);
-        flash('อัปเดตสถานะแล้ว');
+        // Products at or below MIN_PRODUCT_PRICE can be hidden but not shown again.
+        $changed = db_run('UPDATE products SET active = 1 - active, updated_at = ? WHERE id = ? AND (active = 1 OR price > ?)',
+            [now(), (int) $_POST['id'], MIN_PRODUCT_PRICE]);
+        flash($changed ?'อัปเดตสถานะแล้ว' : 'เปิดแสดงไม่ได้: ราคาต้องมากกว่า ' . MIN_PRODUCT_PRICE . ' บาท');
         admin_redirect('products');
         break;
     case 'delete':
@@ -696,7 +698,7 @@ function action_import(): void
          <code>rating</code>, <code>sold</code>, <code>group_key</code>, <code>description</code>, <code>active</code></p>
       <p>ถ้า <code>product_url</code> (หรือ <code>affiliate_url</code>) ตรงกับสินค้าที่มีอยู่ ระบบจะ<strong>อัปเดตราคา</strong>และบันทึกประวัติราคาให้อัตโนมัติ
          — นำเข้าไฟล์เดิมซ้ำทุกวันเพื่อให้กราฟราคาเดินได้</p>
-      <p>ใส่คอลัมน์ <code>top_rank</code> (1, 2, 3 …) เพื่อตั้งรายการ <strong>"ขายดีที่สุดวันนี้"</strong> บนหน้าแรก
+      <p>ใส่คอลัมน์ <code>top_rank</code> (1, 2, 3 …) เพื่อตั้งอันดับสินค้าขายดี
          — ไฟล์ที่มีคอลัมน์นี้จะแทนที่อันดับเดิมทั้งหมด แถวที่เว้นว่างไม่ติดอันดับ</p>
       <a class="btn btn-ghost" href="<?= e(admin_url('template')) ?>">ดาวน์โหลดไฟล์ตัวอย่าง</a>
     </section>

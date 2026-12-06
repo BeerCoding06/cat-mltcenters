@@ -2,6 +2,9 @@
 
 const PLATFORMS = ['lazada' => 'Lazada', 'shopee' => 'Shopee'];
 
+/** Products must cost more than this (baht): cheaper Shopee prices are usually bait listings or variant prices. */
+const MIN_PRODUCT_PRICE = 100;
+
 /** Fields an admin form or CSV row can set. */
 const PRODUCT_FIELDS = [
     'platform', 'name', 'category', 'group_key', 'product_url', 'affiliate_url',
@@ -82,8 +85,8 @@ function product_validate(array $in): array
     }
 
     $d['price'] = parse_number($in['price'] ?? '');
-    if ($d['price'] <= 0) {
-        $errors[] = 'price ต้องมากกว่า 0';
+    if ($d['price'] <= MIN_PRODUCT_PRICE) {
+        $errors[] = 'price ต้องมากกว่า ' . MIN_PRODUCT_PRICE . ' บาท';
     }
     $d['original_price'] = max(0.0, parse_number($in['original_price'] ?? ''));
     $d['rating'] = min(5.0, max(0.0, parse_number($in['rating'] ?? '')));
@@ -288,7 +291,7 @@ function import_csv($handle): array
         return $result;
     }
 
-    // An optional top_rank column replaces today's best-seller list (the "ขายดีที่สุดวันนี้" section), the same
+    // An optional top_rank column replaces today's best-seller ranking, the same
     // way bin/fetch-top-products.php does with the API — for when the list is picked by hand from the portal.
     $rankCol = array_search('top_rank', $header, true);
     if ($rankCol !== false) {

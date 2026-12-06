@@ -105,8 +105,8 @@ function fetch_top_products(?string $fixture = null): array
     $count = (int) ($cfg['count'] ?? 15);
     $keywords = (array) ($cfg['keywords'] ?? []);
     $hideAfter = (int) ($cfg['hide_after_days'] ?? 14);
-    // Cheap prices are usually bait listings or variant prices; only pull in offers from 50 baht up.
-    $minPrice = (float) ($cfg['min_price'] ?? 50);
+    // Cheap prices are usually bait listings or variant prices; only pull in offers above MIN_PRODUCT_PRICE.
+    $minPrice = max((float) MIN_PRODUCT_PRICE, (float) ($cfg['min_price'] ?? 0));
 
     $result = ['fetched' => 0, 'created' => 0, 'updated' => 0, 'hidden' => 0, 'errors' => [], 'top' => []];
     $candidates = [];
@@ -119,7 +119,7 @@ function fetch_top_products(?string $fixture = null): array
                     continue;
                 }
                 $product = shopee_node_to_product($node, (string) $category);
-                if ($product['price'] < $minPrice) {
+                if ($product['price'] <= $minPrice) {
                     $result['skipped_cheap'] = ($result['skipped_cheap'] ?? 0) + 1;
                     continue;
                 }

@@ -25,7 +25,7 @@ return [
     'daily_top' => [
         'count'           => 15,
         'hide_after_days' => 14,   // hide auto-fetched products that have not been seen for this long
-        'min_price'       => 50,   // skip offers cheaper than this (baht)
+        'min_price'       => 100,  // skip offers at or below this (baht); never lower than MIN_PRODUCT_PRICE
         'keywords'        => [
             'อาหารแมวเม็ด'          => 'อาหารแมวเม็ด',
             'อาหารแมวเปียก'         => 'อาหารแมวเปียก',
